@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /shophoa/public/
+
+# Route chi tiết sản phẩm: /san-pham/18
+RewriteRule ^san-pham/([0-9]+)$ index.php?url=chiTietHoa/index/$1 [QSA,L]
+
+# Route tất cả các url còn lại qua index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
